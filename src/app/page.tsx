@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { PageContainer } from "@/components/layout/page-container";
-import { TopNav } from "@/components/layout/top-nav";
+import { PageContainer } from "@/shared/layout/page-container";
 
 const features = [
   {
@@ -45,8 +44,6 @@ const testimonials = [
 export default function Home() {
   return (
     <div className="grid-canvas min-h-screen text-cat-black">
-      <TopNav />
-
       <main>
         <section className="pb-20 pt-12 md:pb-28 md:pt-16">
           <PageContainer className="grid items-start gap-10 lg:grid-cols-[1fr_1.06fr]">
@@ -65,12 +62,12 @@ export default function Home() {
               </div>
 
               <div className="flex flex-wrap gap-4">
-                <Link href="/dashboard" className="brutal-button btn-blue">
-                  Start Free Quest
+                <Link href="/exam" className="brutal-button btn-blue">
+                  Start CAT Attempt
                   <span className="mono text-xs">-&gt;</span>
                 </Link>
-                <Link href="/mock-test" className="brutal-button btn-white">
-                  View Leaderboard
+                <Link href="/dashboard" className="brutal-button btn-white">
+                  View Quests
                 </Link>
               </div>
 

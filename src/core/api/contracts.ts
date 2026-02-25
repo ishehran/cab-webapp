@@ -1,10 +1,12 @@
 import type {
+  ExamSection,
+  ExamSession,
   LeaderboardEntry,
   LearnerProfile,
   MockSessionSummary,
   SectionProgress,
   TopicRecommendation,
-} from "@/lib/domain/models";
+} from "@/core/domain/models";
 
 export interface ApiError {
   code:
@@ -46,3 +48,28 @@ export interface AnswerQuestionRequest {
   markForReview: boolean;
 }
 
+export interface ExamSessionResponse {
+  session: ExamSession;
+}
+
+export interface ExamAnswerQuestionRequest {
+  section: ExamSection;
+  questionId: string;
+  selectedOptionId: string | null;
+  titaAnswer: string | null;
+}
+
+export interface ExamMarkForReviewRequest {
+  section: ExamSection;
+  questionId: string;
+  markedForReview: boolean;
+}
+
+export interface ExamClearResponseRequest {
+  section: ExamSection;
+  questionId: string;
+}
+
+export interface ExamSwitchSectionRequest {
+  section: ExamSection;
+}

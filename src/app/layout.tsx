@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+
+import { TopNav } from "@/shared/layout/top-nav";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -13,8 +15,13 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CATapult",
+  title: "CAT TOWN",
   description: "Gamified CAT prep platform",
+  icons: {
+    icon: "/logo/cat-town-logo-favicon.ico",
+    shortcut: "/logo/cat-town-logo-favicon.ico",
+    apple: "/logo/cat-town-logo-main.png",
+  },
 };
 
 export default function RootLayout({
@@ -25,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} font-ui antialiased`}>
+        <TopNav />
         {children}
       </body>
     </html>
