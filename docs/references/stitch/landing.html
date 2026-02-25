@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CAT Prep Arena | Level Up Your MBA Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Playfair+Display:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "accent": "#f59e0b",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0e17",
+                        "surface-dark": "#161c2a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(17, 82, 212, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.05), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md px-6 lg:px-20">
+<div class="max-w-7xl mx-auto flex h-16 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-white text-2xl">leaderboard</span>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight">CAT Prep Arena</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Features</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Mock Tests</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Curriculum</a>
+<a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-white text-sm font-bold hover:text-primary transition-colors">Login</button>
+<button class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20">
+                    Start Quest
+                </button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative hero-gradient pt-16 pb-24 px-6 lg:px-20 overflow-hidden">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-8 z-10">
+<div class="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 px-3 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-accent text-sm">workspace_premium</span>
+<span class="text-accent text-xs font-bold uppercase tracking-wider">Mission 99th Percentile</span>
+</div>
+<h1 class="font-serif text-white text-5xl lg:text-7xl leading-tight">
+                        Conquer the CAT: <br/>
+<span class="text-primary italic">Level Up</span> Your Preparation
+                    </h1>
+<p class="text-slate-400 text-lg max-w-lg leading-relaxed">
+                        Master the MBA entrance exam through our gamified platform. Solve adaptive questions, compete in real-time arenas, and track your journey to the elite tier.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg text-lg font-bold transition-all flex items-center justify-center gap-2 group">
+                            Start Your Quest
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-lg text-lg font-bold transition-all">
+                            View Curriculum
+                        </button>
+</div>
+</div>
+<!-- Dashboard Mockup -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-accent opacity-20 blur-2xl rounded-xl"></div>
+<div class="relative bg-surface-dark border border-white/10 rounded-xl p-4 shadow-2xl">
+<!-- Gamified UI Elements -->
+<div class="flex items-center justify-between border-b border-white/5 pb-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-slate-800 border-2 border-accent overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBydDx8WjKfnwgIGAvoy0qZITchtElrfC2clVKmX32YT2H66zfo2UBsfxDKT0BeRYfzDV7CrJYisVKfTzbJRk5Us8DijfUFG1J8piVn3NYn9hc_x88m1kundA49WUPx6svdIWaglxRKhLYZU2b-Qxaux4VEWyrZGMySOp1lVoOkOP7wLePsWEiW1V23490rDByBH0O3Pae0qmWNqxGObrtK6c8MSkNLME2w1wNuK033jflzq8uBG64DGJ3abe_4o6p59SMxgDJJTg"/>
+</div>
+<div>
+<p class="text-white font-bold text-sm">Warrior_99</p>
+<p class="text-accent text-xs font-medium">Level 42 Aspirant</p>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="bg-primary/20 text-primary px-3 py-1 rounded-md text-xs font-bold border border-primary/30">98.4 XP</div>
+<div class="bg-accent/20 text-accent px-3 py-1 rounded-md text-xs font-bold border border-accent/30">Streak: 12🔥</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="h-40 bg-slate-900/50 rounded-lg flex items-center justify-center border border-white/5">
+<div class="w-full px-8 space-y-3">
+<div class="flex justify-between text-xs text-slate-400">
+<span>Current Mock Percentile</span>
+<span class="text-white font-bold">94.2%</span>
+</div>
+<div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[94.2%] shadow-[0_0_10px_rgba(17,82,212,0.5)]"></div>
+</div>
+<p class="text-[10px] text-center text-slate-500 italic">5.8% to reach Legend Status</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-slate-900/50 rounded-lg border border-white/5">
+<p class="text-slate-500 text-[10px] uppercase font-bold">Quants Mastery</p>
+<p class="text-white text-xl font-bold">Tier III</p>
+</div>
+<div class="p-3 bg-slate-900/50 rounded-lg border border-white/5">
+<p class="text-slate-500 text-[10px] uppercase font-bold">VARC Accuracy</p>
+<p class="text-white text-xl font-bold">88%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Metrics Section -->
+<section class="bg-surface-dark py-12 border-y border-white/5">
+<div class="max-w-7xl mx-auto px-6 lg:px-20">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col items-center md:items-start gap-1">
+<p class="text-slate-400 text-sm font-medium uppercase tracking-widest">Live Competitors</p>
+<div class="flex items-baseline gap-2">
+<span class="text-white text-4xl font-bold">12,400+</span>
+<span class="text-emerald-500 text-sm font-bold">+12% this week</span>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-start gap-1 border-y md:border-y-0 md:border-x border-white/10 py-8 md:py-0 md:px-12">
+<p class="text-slate-400 text-sm font-medium uppercase tracking-widest">Questions Solved</p>
+<div class="flex items-baseline gap-2">
+<span class="text-white text-4xl font-bold">8.5M+</span>
+<span class="text-emerald-500 text-sm font-bold">+24% growth</span>
+</div>
+</div>
+<div class="flex flex-col items-center md:items-start gap-1">
+<p class="text-slate-400 text-sm font-medium uppercase tracking-widest">Avg. Percentile Jump</p>
+<div class="flex items-baseline gap-2">
+<span class="text-white text-4xl font-bold">15%</span>
+<span class="text-emerald-500 text-sm font-bold">Industry leading</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Cards -->
+<section class="py-24 px-6 lg:px-20 bg-background-dark">
+<div class="max-w-7xl mx-auto text-center mb-16">
+<h2 class="text-white text-4xl font-bold mb-4">Master the Arena</h2>
+<p class="text-slate-400 max-w-2xl mx-auto">Elite tools designed for those who aim for the top IIMs. No fillers, just pure strategic preparation.</p>
+</div>
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Adaptive Practice -->
+<div class="bg-surface-dark p-8 rounded-lg border border-white/5 hover:border-primary/50 transition-all group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white transition-colors">psychology</span>
+</div>
+<h3 class="text-white font-bold text-xl mb-3">Adaptive Practice</h3>
+<p class="text-slate-400 text-sm leading-relaxed">AI-driven difficulty scaling that evolves with your accuracy. Never settle for easy questions.</p>
+</div>
+<!-- Mock Test Arena -->
+<div class="bg-surface-dark p-8 rounded-lg border border-white/5 hover:border-primary/50 transition-all group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white transition-colors">timer</span>
+</div>
+<h3 class="text-white font-bold text-xl mb-3">Mock Test Arena</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Real-time competitive environment simulating the actual CAT pressure against thousands.</p>
+</div>
+<!-- Daily Streaks -->
+<div class="bg-surface-dark p-8 rounded-lg border border-white/5 hover:border-accent/50 transition-all group">
+<div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent transition-colors">
+<span class="material-symbols-outlined text-accent group-hover:text-white transition-colors">local_fire_department</span>
+</div>
+<h3 class="text-white font-bold text-xl mb-3">Daily Streaks</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Gamified consistency tracking. Earn XP, unlock badges, and maintain your momentum every day.</p>
+</div>
+<!-- Percentile Tracker -->
+<div class="bg-surface-dark p-8 rounded-lg border border-white/5 hover:border-primary/50 transition-all group">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white transition-colors">insights</span>
+</div>
+<h3 class="text-white font-bold text-xl mb-3">Percentile Tracker</h3>
+<p class="text-slate-400 text-sm leading-relaxed">Visual progress charts mapping your data points directly toward that 99th percentile goal.</p>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 px-6 lg:px-20 bg-background-light dark:bg-background-dark/50">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/3">
+<h2 class="text-white text-4xl font-bold mb-6 font-serif">Aspirants to <br/><span class="text-primary italic">Alumni.</span></h2>
+<p class="text-slate-400 leading-relaxed mb-8">Join the ranks of successful CAT candidates who turned their ambition into IIM calls with our platform.</p>
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-primary/20 flex items-center justify-center rounded-full text-primary">
+<span class="material-symbols-outlined">format_quote</span>
+</div>
+</div>
+</div>
+<div class="md:w-2/3 grid md:grid-cols-2 gap-6">
+<div class="bg-surface-dark p-6 rounded-xl border border-white/5 relative">
+<div class="absolute -top-4 -right-4 bg-accent text-background-dark font-black px-4 py-2 rounded-lg rotate-6 shadow-xl">
+                            99.8%ile
+                        </div>
+<p class="text-slate-300 italic mb-6">"The gamified approach kept me hooked. Solving 50 questions a day felt like playing a game rather than a chore."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of successful male student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClDoGrQk3Uugf54-EDhKwupJi8Vy7EPdZYP8j3E0oU5TBKpBA4ZKQOpzVOdq2Y5DgvzDJI6_ZDFncSpJ9G5pOjSWIv5UX8B2sLAtp1rSvJQGKvPH-2GxRNaf3QFBLFQWVfrAroQogYXfiUe7bmAYahxNy9eSKyFIkeNUjCnzeHV8t9vaMyfBygZPAY6SX8HPfzPCwEneQ9fvxK3VwZ7IM0sErOoK9w2Wlk5tPLUjXLRgME_WksdB7sNLX-9iXx0Sm-CHtZPUJTW-o"/>
+<div>
+<h4 class="text-white font-bold text-sm">Arjun Mehta</h4>
+<p class="text-slate-500 text-xs">IIM Ahmedabad '25</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark p-6 rounded-xl border border-white/5 relative">
+<div class="absolute -top-4 -right-4 bg-accent text-background-dark font-black px-4 py-2 rounded-lg rotate-6 shadow-xl">
+                            99.2%ile
+                        </div>
+<p class="text-slate-300 italic mb-6">"The adaptive practice feature is scary accurate. It found my weakness in Geometry and forced me to master it."</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of successful female student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv4KsUdm-u0xzAG3N4InT9fMR_9x7QTAnZs-3VinoCGhR4JJc9DgCNelS2jyetuyC60S9zNKZWLm_ynILbOSsLHWm2awiKS57LQzxH-7wqVcPIRUvvzqR7zNiKiQenjv0pS0KmYgebEoTU_-_bmUahCkA39wPPhEzr_Lr3SqjgDCqaRP2UG91ufpqbEAReZFyceEu_CDFIl0Dl1q4FOJZ5tExO75SVL8IPOvuqK1gPngJPNRGUO3W6GuujUXIb7I14UWThloQM7HU"/>
+<div>
+<h4 class="text-white font-bold text-sm">Priya Sharma</h4>
+<p class="text-slate-500 text-xs">IIM Bangalore '25</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-24 px-6 lg:px-20 bg-background-dark">
+<div class="max-w-7xl mx-auto text-center mb-16">
+<h2 class="text-white text-4xl font-bold mb-4">Select Your Arena</h2>
+<p class="text-slate-400">Choose the path that fits your intensity level.</p>
+</div>
+<div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+<!-- Rookie -->
+<div class="bg-surface-dark p-8 rounded-xl border border-white/5 flex flex-col h-full">
+<h3 class="text-slate-400 font-bold uppercase tracking-widest text-sm mb-4">Rookie</h3>
+<div class="text-white text-4xl font-black mb-6">Free</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Daily Practice Sets (10)
+                        </li>
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Limited Streak Rewards
+                        </li>
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Basic Percentile Tracker
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-white/10 text-white font-bold hover:bg-white/5 transition-all">Start Journey</button>
+</div>
+<!-- Elite -->
+<div class="bg-surface-dark p-8 rounded-xl border-2 border-primary relative flex flex-col h-full shadow-2xl shadow-primary/10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-black uppercase tracking-[0.2em] px-4 py-1.5 rounded-full">Recommended</div>
+<h3 class="text-primary font-bold uppercase tracking-widest text-sm mb-4">Elite</h3>
+<div class="text-white text-4xl font-black mb-1">₹4,999</div>
+<p class="text-slate-500 text-xs mb-6">One-time payment</p>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Unlimited Adaptive Practice
+                        </li>
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            25 Full-Length Mocks
+                        </li>
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Detailed AI Weakness Analysis
+                        </li>
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Exclusive Streak Badges
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">Upgrade to Elite</button>
+</div>
+<!-- Legend -->
+<div class="bg-surface-dark p-8 rounded-xl border border-white/5 flex flex-col h-full">
+<h3 class="text-accent font-bold uppercase tracking-widest text-sm mb-4">Legend</h3>
+<div class="text-white text-4xl font-black mb-1">₹14,999</div>
+<p class="text-slate-500 text-xs mb-6">Limited to 100 students</p>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-accent text-lg">check_circle</span>
+                            Everything in Elite
+                        </li>
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-accent text-lg">check_circle</span>
+                            1-on-1 IIM Mentor Sessions
+                        </li>
+<li class="flex items-center gap-3 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-accent text-lg">check_circle</span>
+                            GDPI Preparation Module
+                        </li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-accent/30 text-accent font-bold hover:bg-accent/5 transition-all">Become a Legend</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background-dark pt-20 pb-10 border-t border-white/5">
+<div class="max-w-7xl mx-auto px-6 lg:px-20 grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-primary p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-white text-xl">leaderboard</span>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight">CAT Prep Arena</h2>
+</div>
+<p class="text-slate-500 max-w-sm">Elevating MBA preparation through competitive mechanics and behavioral science. Join 50k+ aspirants today.</p>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 uppercase text-xs tracking-widest">Platform</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Practice Sets</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Leaderboards</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Study Groups</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-bold mb-6 uppercase text-xs tracking-widest">Legal</h4>
+<ul class="space-y-4 text-slate-500 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 lg:px-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-600 text-xs">© 2024 CAT Prep Arena. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-slate-600 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-xl">share</span></a>
+<a class="text-slate-600 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-xl">alternate_email</span></a>
+</div>
+</div>
+</footer>
+</body></html>

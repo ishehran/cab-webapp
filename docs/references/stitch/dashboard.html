@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CAT Prep Arena Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "accent": "#f59e0b",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0a0c10",
+                        "surface-dark": "#161b26",
+                        "border-dark": "#282e39"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .circular-progress {
+            background: conic-gradient(var(--progress-color) calc(var(--percentage) * 1%), #282e39 0);
+        }
+        .heatmap-cell {
+            aspect-ratio: 1/1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-border-dark bg-background-dark flex flex-col shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary size-10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">school</span>
+</div>
+<div>
+<h1 class="font-serif text-lg leading-tight">CAT Prep Arena</h1>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Elite MBA Prep</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border border-primary/20" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-sm font-semibold">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">target</span>
+<span class="text-sm font-medium">Practice</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Mock Tests</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="text-sm font-medium">Leaderboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-sm font-medium">Profile</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-surface-dark rounded-xl p-4 border border-border-dark">
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Level 12</span>
+<span class="text-xs font-bold text-white">4,500 XP</span>
+</div>
+<div class="h-1.5 w-full bg-border-dark rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 75%"></div>
+</div>
+<p class="text-[10px] text-slate-500 mt-2 text-center uppercase tracking-widest font-bold">1,500 XP to Level 13</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- Top Bar -->
+<header class="h-16 border-b border-border-dark bg-background-dark/50 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-6 flex-1">
+<h2 class="font-serif text-xl">Dashboard</h2>
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">search</span>
+<input class="w-full bg-surface-dark border-border-dark rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-primary focus:border-primary" placeholder="Search concepts, mocks, or drills..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-accent/10 border border-accent/20 px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-accent text-sm fill-1">local_fire_department</span>
+<span class="text-sm font-bold text-accent">15 Day Streak</span>
+</div>
+<button class="size-10 rounded-full border border-border-dark flex items-center justify-center hover:bg-surface-dark transition-colors relative">
+<span class="material-symbols-outlined text-slate-400">notifications</span>
+<span class="absolute top-2.5 right-2.5 size-2 bg-primary rounded-full ring-2 ring-background-dark"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-border-dark">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none">Aryan Sharma</p>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Student ID: #9821</p>
+</div>
+<img class="size-10 rounded-full border-2 border-primary/20 bg-surface-dark" data-alt="Student profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO0we8sd89fNbFblwGptMJmB5qqQz84pV8XaByaqFrnh-AmuvVDVNiiID1ZsYZuwgcfsLkW7Ra_ZXp3ZkQvvA9XxcPK-3c-Mwp-80Y8bOK3PzY4K02vkhLF3SDI510JkVT2s1kpilzgMePa0B02oysCQMr_yVg9m0TxM2OaLQBu96nHkLCg5wNAujawiHCioQvruZo60XdZ6E8ihcrbo4uCgAnm1wA3rnrTX9wDyaZugfaLUWjiMKayib4dhPoBFFKMXxSBWCq_to"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Grid -->
+<div class="p-8 space-y-8">
+<!-- Top Row: Mastery Cards -->
+<section>
+<h3 class="font-serif text-lg mb-4">Section Mastery</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Quant -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6 flex items-center justify-between">
+<div class="space-y-1">
+<h4 class="text-slate-400 font-bold text-xs uppercase tracking-widest">Quantitative Ability</h4>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold">72%</span>
+<span class="text-emerald-500 text-sm font-bold">98.2 percentile</span>
+</div>
+<p class="text-slate-500 text-[11px]">8.5% improvement this week</p>
+</div>
+<div class="relative size-16 flex items-center justify-center rounded-full circular-progress" style="--percentage: 72; --progress-color: #1152d4;">
+<div class="size-[85%] bg-surface-dark rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">calculate</span>
+</div>
+</div>
+</div>
+<!-- LRDI -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6 flex items-center justify-between">
+<div class="space-y-1">
+<h4 class="text-slate-400 font-bold text-xs uppercase tracking-widest">Logical Reasoning</h4>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold">45%</span>
+<span class="text-amber-500 text-sm font-bold">85.4 percentile</span>
+</div>
+<p class="text-slate-500 text-[11px]">Needs focus: Logical Games</p>
+</div>
+<div class="relative size-16 flex items-center justify-center rounded-full circular-progress" style="--percentage: 45; --progress-color: #f59e0b;">
+<div class="size-[85%] bg-surface-dark rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-accent text-xl">extension</span>
+</div>
+</div>
+</div>
+<!-- VARC -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6 flex items-center justify-between">
+<div class="space-y-1">
+<h4 class="text-slate-400 font-bold text-xs uppercase tracking-widest">Verbal Ability</h4>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold">88%</span>
+<span class="text-emerald-500 text-sm font-bold">99.1 percentile</span>
+</div>
+<p class="text-slate-500 text-[11px]">Excellent: Reading Comprehension</p>
+</div>
+<div class="relative size-16 flex items-center justify-center rounded-full circular-progress" style="--percentage: 88; --progress-color: #10b981;">
+<div class="size-[85%] bg-surface-dark rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-500 text-xl">menu_book</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left & Center: Heatmap and Drills -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Consistency Heatmap -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-serif text-lg">Consistency Map</h3>
+<div class="flex items-center gap-2 text-[10px] text-slate-500 font-bold uppercase">
+<span>Less</span>
+<div class="flex gap-1">
+<div class="size-2 rounded-sm bg-border-dark"></div>
+<div class="size-2 rounded-sm bg-primary/20"></div>
+<div class="size-2 rounded-sm bg-primary/50"></div>
+<div class="size-2 rounded-sm bg-primary/80"></div>
+<div class="size-2 rounded-sm bg-primary"></div>
+</div>
+<span>More</span>
+</div>
+</div>
+<div class="flex gap-2">
+<div class="grid grid-rows-7 grid-flow-col gap-1 flex-1">
+<!-- Simplified 12-week grid mockup -->
+<div class="heatmap-cell rounded-sm bg-primary/80"></div>
+<div class="heatmap-cell rounded-sm bg-primary/20"></div>
+<div class="heatmap-cell rounded-sm bg-border-dark"></div>
+<div class="heatmap-cell rounded-sm bg-primary/50"></div>
+<div class="heatmap-cell rounded-sm bg-primary"></div>
+<div class="heatmap-cell rounded-sm bg-primary/80"></div>
+<div class="heatmap-cell rounded-sm bg-primary/20"></div>
+<!-- Repeat pattern for visual effect -->
+<div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-border-dark"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div>
+<div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div>
+<div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-border-dark"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div>
+<div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-border-dark"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div>
+<div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div>
+<div class="heatmap-cell rounded-sm bg-border-dark"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div>
+<div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-border-dark"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div>
+<div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-border-dark"></div>
+<div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div>
+<div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-border-dark"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div>
+<div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div><div class="heatmap-cell rounded-sm bg-primary"></div><div class="heatmap-cell rounded-sm bg-primary/80"></div><div class="heatmap-cell rounded-sm bg-primary/20"></div><div class="heatmap-cell rounded-sm bg-border-dark"></div><div class="heatmap-cell rounded-sm bg-primary/50"></div>
+</div>
+</div>
+<p class="mt-4 text-xs text-slate-500 italic">You've completed 14 sessions in the last 7 days. Consistency is key!</p>
+</div>
+<!-- Weak Topics & Drills -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-serif text-lg">Drill Zone: Improve Weak Spots</h3>
+<a class="text-primary text-xs font-bold hover:underline" href="#">View All Weak Topics</a>
+</div>
+<div class="space-y-4">
+<!-- Drill Item 1 -->
+<div class="flex items-center justify-between p-4 bg-background-dark/50 rounded-lg border border-border-dark hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-500">trending_down</span>
+</div>
+<div>
+<h5 class="text-sm font-bold">Permutations &amp; Combinations</h5>
+<p class="text-xs text-slate-500">Accuracy: 32% | Time/Q: 2:45m</p>
+</div>
+</div>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-primary/90 transition-opacity">Start Drill</button>
+</div>
+<!-- Drill Item 2 -->
+<div class="flex items-center justify-between p-4 bg-background-dark/50 rounded-lg border border-border-dark hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-500">trending_down</span>
+</div>
+<div>
+<h5 class="text-sm font-bold">Critical Reasoning: Assumptions</h5>
+<p class="text-xs text-slate-500">Accuracy: 41% | Time/Q: 1:30m</p>
+</div>
+</div>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-primary/90 transition-opacity">Start Drill</button>
+</div>
+<!-- Drill Item 3 -->
+<div class="flex items-center justify-between p-4 bg-background-dark/50 rounded-lg border border-border-dark hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-500">warning</span>
+</div>
+<div>
+<h5 class="text-sm font-bold">Data Interpretation: Venn Diagrams</h5>
+<p class="text-xs text-slate-500">Accuracy: 55% | Time/Q: 4:10m</p>
+</div>
+</div>
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-primary/90 transition-opacity">Start Drill</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column -->
+<div class="space-y-8">
+<!-- Upcoming Mock Test -->
+<div class="bg-gradient-to-br from-primary to-indigo-900 rounded-xl p-1 shadow-xl">
+<div class="bg-background-dark/40 backdrop-blur-sm rounded-[10px] p-6 h-full flex flex-col">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-primary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider text-white">Live in 2 days</span>
+<span class="material-symbols-outlined text-white text-sm animate-pulse">radio_button_checked</span>
+</div>
+<h3 class="font-serif text-2xl mb-2 text-white leading-tight">All-India Mock #4</h3>
+<p class="text-slate-300 text-sm mb-6">Benchmark your prep against 12,000+ serious aspirants nationwide.</p>
+<div class="grid grid-cols-3 gap-2 mb-8">
+<div class="bg-white/10 rounded-lg p-2 text-center">
+<p class="text-xl font-bold text-white">02</p>
+<p class="text-[10px] uppercase text-slate-400 font-bold">Days</p>
+</div>
+<div class="bg-white/10 rounded-lg p-2 text-center">
+<p class="text-xl font-bold text-white">14</p>
+<p class="text-[10px] uppercase text-slate-400 font-bold">Hours</p>
+</div>
+<div class="bg-white/10 rounded-lg p-2 text-center">
+<p class="text-xl font-bold text-white">30</p>
+<p class="text-[10px] uppercase text-slate-400 font-bold">Mins</p>
+</div>
+</div>
+<button class="mt-auto w-full bg-white text-primary font-bold py-3 rounded-lg hover:bg-slate-100 transition-colors">Set Reminder</button>
+</div>
+</div>
+<!-- Leaderboard Preview -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6">
+<h3 class="font-serif text-lg mb-6">Hall of Fame</h3>
+<div class="space-y-6">
+<!-- User Status -->
+<div class="flex items-center justify-between p-3 bg-primary/5 rounded-lg border border-primary/20">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full border-2 border-primary flex items-center justify-center text-xs font-bold text-primary">#142</div>
+<span class="text-sm font-bold">You</span>
+</div>
+<div class="flex items-center gap-1 text-emerald-500 font-bold text-xs">
+<span class="material-symbols-outlined text-xs">arrow_upward</span>
+                                        12
+                                    </div>
+</div>
+<!-- Others -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full border border-border-dark flex items-center justify-center text-xs font-bold text-slate-400">#1</div>
+<span class="text-sm text-slate-300">Siddharth V.</span>
+</div>
+<span class="text-xs font-bold text-slate-500">9,820 XP</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full border border-border-dark flex items-center justify-center text-xs font-bold text-slate-400">#2</div>
+<span class="text-sm text-slate-300">Priya K.</span>
+</div>
+<span class="text-xs font-bold text-slate-500">9,745 XP</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full border border-border-dark flex items-center justify-center text-xs font-bold text-slate-400">#3</div>
+<span class="text-sm text-slate-300">Ananya R.</span>
+</div>
+<span class="text-xs font-bold text-slate-500">9,610 XP</span>
+</div>
+</div>
+<button class="w-full text-xs text-slate-500 font-bold hover:text-white transition-colors border-t border-border-dark pt-4">View Full Leaderboard</button>
+</div>
+</div>
+<!-- Quick Links Card -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6">
+<h3 class="font-serif text-lg mb-4">Exam Countdown</h3>
+<div class="bg-background-dark/80 rounded-lg p-4 text-center">
+<p class="text-xs text-slate-500 font-bold uppercase tracking-widest mb-1">CAT 2024 D-Day</p>
+<p class="text-2xl font-bold font-serif text-white">104 Days Left</p>
+<div class="mt-3 h-1 w-full bg-border-dark rounded-full">
+<div class="h-full bg-accent" style="width: 65%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

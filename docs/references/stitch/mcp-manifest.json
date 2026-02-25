@@ -1,0 +1,49 @@
+﻿{
+  "source": "stitch-mcp",
+  "capturedAt": "2026-02-16",
+  "projectId": "4216702420403691766",
+  "screens": [
+    {
+      "name": "landing",
+      "screenId": "c2ce275f00684067802691fe9d1cbb60",
+      "sessionId": "13562309128229982155",
+      "localHtml": "design-references/stitch/landing.html",
+      "localScreenshot": "design-references/stitch/landing.png",
+      "theme": {
+        "colorMode": "DARK",
+        "font": "INTER",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#1152d4",
+        "saturation": 2
+      }
+    },
+    {
+      "name": "dashboard",
+      "screenId": "f2d65b8f05de4a57a8e52dbe673e5efe",
+      "sessionId": "14390392500437828353",
+      "localHtml": "design-references/stitch/dashboard.html",
+      "localScreenshot": "design-references/stitch/dashboard.png",
+      "theme": {
+        "colorMode": "DARK",
+        "font": "INTER",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#1152d4",
+        "saturation": 2
+      }
+    },
+    {
+      "name": "mock-test",
+      "screenId": "352678cbf1f64233975ab383fc04b68d",
+      "sessionId": "17596294212701748346",
+      "localHtml": "design-references/stitch/mock-test.html",
+      "localScreenshot": "design-references/stitch/mock-test.png",
+      "theme": {
+        "colorMode": "DARK",
+        "font": "LEXEND",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#1152d4",
+        "saturation": 2
+      }
+    }
+  ]
+}

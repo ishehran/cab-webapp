@@ -1,0 +1,37 @@
+﻿{
+  "name": "cat-prep-arena-design-scales",
+  "source": "stitch-generated-html",
+  "colors": {
+    "primary": "#1152d4",
+    "accent": "#f59e0b",
+    "backgroundLight": "#f6f6f8",
+    "backgroundDark": ["#0a0e17", "#0a0c10"],
+    "surfaceDark": ["#161c2a", "#161b26"],
+    "panelDark": "#161c2a",
+    "borderDark": "#282e39",
+    "statusGreen": "#10b981",
+    "statusPurple": "#8b5cf6"
+  },
+  "typography": {
+    "fontFamilies": ["Inter", "Playfair Display", "Lexend", "Noto Serif"],
+    "sizeTokens": ["text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl", "text-3xl", "text-4xl", "text-5xl", "text-[10px]", "text-[11px]"]
+  },
+  "radius": {
+    "default": "0.25rem",
+    "lg": "0.5rem",
+    "xl": "0.75rem",
+    "full": "9999px"
+  },
+  "spacingTokens": [
+    "p-0.5", "p-1", "p-1.5", "p-2", "p-3", "p-4", "p-6", "p-8",
+    "px-2", "px-3", "px-4", "px-5", "px-6", "px-8", "px-10",
+    "py-0.5", "py-1", "py-1.5", "py-2", "py-2.5", "py-3", "py-4", "py-6", "py-8", "py-12",
+    "pt-4", "pt-8", "pt-16", "pt-20", "pb-4", "pb-10", "pb-24",
+    "gap-1", "gap-2", "gap-3", "gap-4", "gap-6", "gap-8", "gap-12"
+  ],
+  "notes": [
+    "All three references use dark-mode-forward surfaces with strong contrast.",
+    "Primary visual identity remains stable across screens; mock-test introduces status colors for state cues.",
+    "Roundness is consistently medium (8-12px) and can be represented by semantic radius tokens."
+  ]
+}

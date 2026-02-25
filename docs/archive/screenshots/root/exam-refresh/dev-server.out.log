@@ -1,0 +1,31 @@
+
+> web@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+
+✓ Starting...
+✓ Ready in 1466ms
+ GET /exam 200 in 692ms (compile: 428ms, render: 264ms)
+ GET /exam 200 in 77ms (compile: 10ms, render: 67ms)
+ GET /exam 200 in 103ms (compile: 8ms, render: 95ms)
+ GET /exam 200 in 67ms (compile: 5ms, render: 62ms)
+✓ Compiled in 813ms
+ GET /exam 200 in 84ms (compile: 6ms, render: 78ms)
+ GET /exam 200 in 87ms (compile: 9ms, render: 77ms)
+ GET /exam 200 in 121ms (compile: 13ms, render: 107ms)
+ GET /exam 200 in 80ms (compile: 7ms, render: 72ms)
+ GET /exam 200 in 119ms (compile: 8ms, render: 112ms)
+ GET /exam 200 in 71ms (compile: 6ms, render: 64ms)
+ GET / 200 in 154ms (compile: 82ms, render: 72ms)
+ GET /exam 200 in 48ms (compile: 9ms, render: 39ms)
+ GET /exam 200 in 94ms (compile: 10ms, render: 84ms)
+ GET /exam 200 in 101ms (compile: 13ms, render: 88ms)
+ GET /exam 200 in 67ms (compile: 7ms, render: 60ms)
+✓ Compiled in 129ms
+ GET /exam 200 in 601ms (compile: 264ms, render: 337ms)
+ GET /exam 200 in 72ms (compile: 5ms, render: 67ms)
+ GET /exam 200 in 85ms (compile: 8ms, render: 77ms)
+ GET /exam 200 in 71ms (compile: 7ms, render: 64ms)
